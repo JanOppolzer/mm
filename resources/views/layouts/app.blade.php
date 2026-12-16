@@ -23,10 +23,10 @@
 
         @auth
         <flux:navbar class="-mb-px max-lg:hidden">
-            <flux:navbar.item icon="home" href="{{ route('home') }}">{{ __('Home') }}</flux:navbar.item>
+            <flux:navbar.item wire:navigate icon="home" href="{{ route('home') }}">{{ __('Home') }}</flux:navbar.item>
             <flux:navbar.item icon="inbox-stack" href="#">{{ __('Federations') }}</flux:navbar.item>
             <flux:navbar.item icon="document-text" href="#">{{ __('Entities') }}</flux:navbar.item>
-            <flux:navbar.item icon="users" href="#">{{ __('Users') }}</flux:navbar.item>
+            <flux:navbar.item wire:navigate icon="users" href="{{ route('users.index') }}" :current="request()->routeIs('users.*')">{{ __('Users') }}</flux:navbar.item>
 
             {{-- <flux:separator vertical variant="subtle" class="my-2"/>
 
@@ -52,7 +52,7 @@
 
         @auth
         <flux:dropdown position="top" align="start">
-            <flux:profile/>
+            <flux:profile initials="{{ auth()->user()->initials() }}"/>
 
             <flux:menu>
                 <flux:menu.radio.group>
@@ -91,10 +91,10 @@
 
         @auth
         <flux:sidebar.nav>
-            <flux:sidebar.item icon="home" href="{{ route('home') }}">{{ __('Home') }}</flux:sidebar.item>
+            <flux:sidebar.item wire:navigate icon="home" href="{{ route('home') }}">{{ __('Home') }}</flux:sidebar.item>
             <flux:sidebar.item icon="inbox-stack" href="#">{{ __('Federations') }}</flux:sidebar.item>
             <flux:sidebar.item icon="document-text" href="#">{{ __('Entities') }}</flux:sidebar.item>
-            <flux:sidebar.item icon="users" href="#">{{ __('Users') }}</flux:sidebar.item>
+            <flux:sidebar.item wire:navigate icon="users" href="{{ route('users.index') }}" :current="request()->routeIs('users.*')">{{ __('Users') }}</flux:sidebar.item>
 
             {{-- <flux:sidebar.group expandable heading="Favorites" class="grid">
                 <flux:sidebar.item href="#">Marketing site</flux:sidebar.item>
@@ -120,6 +120,8 @@
         {{-- <flux:separator variant="subtle" /> --}}
         {{ $slot }}
     </flux:main>
+
+    @stack('scripts')
 
     @livewireScripts
     @fluxScripts

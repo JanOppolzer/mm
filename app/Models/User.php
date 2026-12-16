@@ -3,9 +3,13 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use App\Enums\Locale;
+use App\Models\Builder\UserBuilder;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\HasBuilder;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -17,16 +21,23 @@ use Illuminate\Support\Str;
  * @property string $name
  * @property string $uniqueid
  * @property string $email
+ * @property string $emails
+ * @property Locale $locale
  * @property string|null $emails
  * @property Carbon|null $login_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'uniqueid', 'email', 'emails', 'login_at'])]
+#[Fillable(['name', 'uniqueid', 'email', 'emails', 'locale', 'login_at'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, SoftDeletes;
+    /**
+     * @use HasFactory<UserFactory>
+     * @use HasBuilder<UserBuilder>
+     * */
+    use HasBuilder, HasFactory, Notifiable, SoftDeletes;
+
+    protected static string $builder = UserBuilder::class;
 
     /**
      * Get the attributes that should be cast.
@@ -36,8 +47,9 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'admin' => 'boolean',
+            'locale' => Locale::class,
+            'login_at' => 'datetime',
         ];
     }
 
