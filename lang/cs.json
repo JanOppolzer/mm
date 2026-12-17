@@ -17,5 +17,12 @@
     ":u has been granted admin rights and can manage everything now.": "Uživateli :u byla udělena správcovská práva, takže nyní může spravovat vše.",
     ":u has been revoked admin rights and can not manage anything now.": "Uživateli :u byla odebrána správcovská práva, takže nyní nemůže spravovat nic.",
     "Jazyk změněn": "Language changed",
-    "Váš preferovaný jazyk byl změněn.": "Your preferred language has changed."
+    "Váš preferovaný jazyk byl změněn.": "Your preferred language has changed.",
+    "Federations": "Federace",
+    "Entities": "Entity",
+    "Users": "Uživatelé",
+    "Home": "Domů",
+    "Welcome to the refreshed MetaMan": "Vítejte v novém MetaManovi",
+    "We’ve launched a new version of the web application! We hope you enjoy the update. If you spot a bug or run into any issues, please let us know—we’d be glad to hear from you.": "Spustili jsme novou verzi webové aplikace! Doufáme, že se vám aktualizace bude líbit. Pokud narazíte na chybu nebo jakýkoli problém, dejte nám prosím vědět – rádi o tom uslyšíme.",
+    "Contact us": "Kontaktuje nás"
 }

@@ -16,13 +16,13 @@
 </head>
 <body class="min-h-screen bg-white dark:bg-zinc-800 antialiased">
     <flux:header container class="bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-700">
-        <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
+        <flux:sidebar.toggle class="md:hidden" icon="bars-2" inset="left" />
 
-        <flux:brand href="{{ route('welcome') }}" logo="{{ Vite::asset('resources/images/identity_red.png') }}" name="{{ config('app.name') }}" class="max-lg:hidden dark:hidden" />
-        <flux:brand href="{{ route('welcome') }}" logo="{{ Vite::asset('resources/images/identity_white.png') }}" name="{{ config('app.name') }}" class="max-lg:hidden! hidden dark:flex" />
+        <flux:brand href="{{ route('welcome') }}" logo="{{ Vite::asset('resources/images/identity_red.png') }}" name="{{ config('app.name') }}" class="max-md:hidden dark:hidden" />
+        <flux:brand href="{{ route('welcome') }}" logo="{{ Vite::asset('resources/images/identity_white.png') }}" name="{{ config('app.name') }}" class="max-md:hidden! hidden dark:flex" />
 
         @auth
-        <flux:navbar class="-mb-px max-lg:hidden">
+        <flux:navbar class="-mb-px max-md:hidden">
             <flux:navbar.item wire:navigate icon="home" href="{{ route('home') }}">{{ __('Home') }}</flux:navbar.item>
             <flux:navbar.item icon="inbox-stack" href="#">{{ __('Federations') }}</flux:navbar.item>
             <flux:navbar.item icon="document-text" href="#">{{ __('Entities') }}</flux:navbar.item>
@@ -32,7 +32,7 @@
 
             {{-- <flux:separator vertical variant="subtle" class="my-2"/>
 
-            <flux:dropdown class="max-lg:hidden">
+            <flux:dropdown class="max-md:hidden">
                 <flux:navbar.item icon:trailing="chevron-down">Favorites</flux:navbar.item>
 
                 <flux:navmenu>
@@ -49,9 +49,9 @@
         <flux:navbar class="me-4">
             {{-- <flux:navbar.item icon="magnifying-glass" href="#" label="Search" /> --}}
             @auth
-            <flux:navbar.item wire:navigate class="max-lg:hidden" icon="cog-6-tooth" href="{{ route('users.show', auth()->user()) }}" label="{{ __('Profile') }}"/>
+            <flux:navbar.item wire:navigate class="max-md:hidden" icon="cog-6-tooth" href="{{ route('users.show', auth()->user()) }}" label="{{ __('Profile') }}"/>
             @endauth
-            <flux:navbar.item class="max-lg:hidden" icon="information-circle" href="mailto:info@eduid.cz" label="{{ __('Help') }}" />
+            <flux:navbar.item class="max-md:hidden" icon="information-circle" href="mailto:info@eduid.cz" label="{{ __('Help') }}" />
         </flux:navbar>
 
         @auth
@@ -78,7 +78,7 @@
         @endguest
     </flux:header>
 
-    <flux:sidebar sticky collapsible="mobile" class="lg:hidden bg-zinc-50 dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-700">
+    <flux:sidebar sticky collapsible="mobile" class="md:hidden bg-zinc-50 dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-700">
         <flux:sidebar.header>
             <flux:sidebar.brand
                 href="{{ route('welcome') }}"
