@@ -24,9 +24,13 @@
 
     <div>
         <flux:heading>{{ __('Preferred language') }}</flux:heading>
-        <flux:subheading>{{ $user->locale->name }}</flux:subheading>
+        <flux:select wire:model.live="locale" variant="listbox" size="sm" class="mt-2 w-40" :disabled="$user->isNot(Auth::user())">
+            @foreach (\App\Enums\Locale::cases() as $locale)
+                <flux:select.option value="{{ $locale->value }}">{{ $locale->name }}</flux:select.option>
+            @endforeach
+        </flux:select>
     </div>
-
+    
     @can('delete', $this->user)
     <flux:separator variant="subtle"/>
 

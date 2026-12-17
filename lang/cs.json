@@ -8,5 +8,14 @@
     ":u has been deleted and can not login anymore.": ":u byl smazán a již se nemůže přihlásit.",
     "User restored": "Uživatel obnoven",
     ":u has been restored and can login now.": ":u byl obnoven a nyní se může přihlásit.",
-    "Show user": "Zobrazit uživatele"
+    "Show user": "Zobrazit uživatele",
+    "Admin": "Správce",
+    "Admin rights granted": "Udělena správcovská práva",
+    "You have been granted admin rights, so you can manage everything now.": "Byla Vám udělena správcovská práva, takže nyní můžete spravovat vše.",
+    "Admin rights revoked": "Odebrána správcovská práva",
+    "You have been revoked admin rights, so you can not manage anything now.": "Byla Vám odebrána správcovská práva, takže nyní nemůžete spravovat nic.",
+    ":u has been granted admin rights and can manage everything now.": "Uživateli :u byla udělena správcovská práva, takže nyní může spravovat vše.",
+    ":u has been revoked admin rights and can not manage anything now.": "Uživateli :u byla odebrána správcovská práva, takže nyní nemůže spravovat nic.",
+    "Jazyk změněn": "Language changed",
+    "Váš preferovaný jazyk byl změněn.": "Your preferred language has changed."
 }

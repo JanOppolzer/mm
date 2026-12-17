@@ -48,7 +48,9 @@
 
         <flux:navbar class="me-4">
             {{-- <flux:navbar.item icon="magnifying-glass" href="#" label="Search" /> --}}
+            @auth
             <flux:navbar.item wire:navigate class="max-lg:hidden" icon="cog-6-tooth" href="{{ route('users.show', auth()->user()) }}" label="Settings"/>
+            @endauth
             <flux:navbar.item class="max-lg:hidden" icon="information-circle" href="mailto:info@eduid.cz" label="{{ __('Help') }}" />
         </flux:navbar>
 
@@ -111,7 +113,9 @@
         <flux:sidebar.spacer />
 
         <flux:sidebar.nav>
+            @auth
             <flux:sidebar.item wire:navigate icon="cog-6-tooth" href="{{ route('users.show', auth()->user()) }}">Settings</flux:sidebar.item>
+            @endauth
             <flux:sidebar.item icon="information-circle" href="mailto:info@eduid.cz">{{ __('Help') }}</flux:sidebar.item>
         </flux:sidebar.nav>
     </flux:sidebar>

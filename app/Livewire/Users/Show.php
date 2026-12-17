@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Users;
 
+use App\Enums\Locale;
 use App\Models\User;
 use Flux\Flux;
 use Illuminate\Support\Facades\Auth;
@@ -18,6 +19,8 @@ class Show extends Component
 
     #[Validate('boolean')]
     public bool $deleted;
+
+    public Locale $locale;
 
     private function updatingSelf(): bool
     {
@@ -91,12 +94,28 @@ class Show extends Component
         );
     }
 
+    public function updatedLocale(): void
+    {
+        $this->authorize('update', $this->user);
+
+        $this->user->update(['locale' => $this->locale]);
+
+        Flux::toast(
+            variant: 'success',
+            heading: __('Jazyk změněn'),
+            text: __('Váš preferovaný jazyk byl změněn.'),
+        );
+
+        $this->redirectRoute('users.show', $this->user, navigate: true);
+    }
+
     public function mount(): void
     {
         $this->authorize('view', $this->user);
 
         $this->admin = $this->user->admin;
         $this->deleted = $this->user->trashed();
+        $this->locale = $this->user->locale;
     }
 
     public function render(): View
