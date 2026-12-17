@@ -12,6 +12,7 @@ class UserBuilder extends Builder
     {
         return $this
             ->where('name', 'LIKE', "%$search%")
+            ->orWhere('uniqueid', 'LIKE', "%$search%")
             ->orWhere('email', 'LIKE', "%$search%")
             ->orWhere('emails', 'LIKE', "%$search%");
     }

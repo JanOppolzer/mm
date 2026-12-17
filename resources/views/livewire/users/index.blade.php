@@ -1,14 +1,14 @@
 <x-main>
 
-    <x-search placeholder="{{ __('Search users by name or email.') }}"/>
+    <x-search placeholder="{{ __('Search users by name, unique ID or email.') }}"/>
 
     @if ($this->users()->count())
     <flux:table :paginate="$this->users()">
 
         <flux:table.columns>
             <flux:table.column>{{ __('Name') }}</flux:table.column>
+            <flux:table.column>{{ __('Unique ID') }}</flux:table.column>
             <flux:table.column>{{ __('Email') }}</flux:table.column>
-            <flux:table.column>{{ __('Status') }}</flux:table.column>
         </flux:table.columns>
 
         <flux:table.rows>
@@ -16,10 +16,18 @@
                 <flux:table.row :key="$user->id"
                     class="hover:bg-zinc-100 dark:hover:bg-zinc-700">
 
-                    <flux:table.cell class="p-0!">
+                    <flux:table.cell class="p-0!" variant="strong">
                         <a wire:navigate href="{{ route('users.show', $user) }}"
                         class="flex h-14 items-center">
                             {{ $user->name }}
+                            <x-users.admin :$user size="sm"/>
+                            <x-users.deleted :$user size="sm"/>
+                        </a>
+                    </flux:table.cell>
+                    <flux:table.cell class="p-0!">
+                        <a wire:navigate href="{{ route('users.show', $user) }}"
+                        class="flex h-14 items-center font-mono text-pink-500">
+                            {{ Str::limit($user->uniqueid, 20) }}
                         </a>
                     </flux:table.cell>
                     <flux:table.cell class="p-0!">
@@ -28,13 +36,6 @@
                             {{ $user->email }}
                         </a>
                     </flux:table.cell>
-                    <flux:table.cell class="p-0!">
-                        <a wire:navigate href="{{ route('users.show', $user) }}"
-                        class="flex h-14 items-center">
-                            <x-status :active="!$user->trashed()"/>
-                        </a>
-                    </flux:table.cell>
-
                 </flux:table.row>                
             @endforeach
         </flux:table.rows>

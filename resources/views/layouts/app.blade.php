@@ -26,7 +26,9 @@
             <flux:navbar.item wire:navigate icon="home" href="{{ route('home') }}">{{ __('Home') }}</flux:navbar.item>
             <flux:navbar.item icon="inbox-stack" href="#">{{ __('Federations') }}</flux:navbar.item>
             <flux:navbar.item icon="document-text" href="#">{{ __('Entities') }}</flux:navbar.item>
+            @can('viewAny', \App\Models\User::class)
             <flux:navbar.item wire:navigate icon="users" href="{{ route('users.index') }}" :current="request()->routeIs('users.*')">{{ __('Users') }}</flux:navbar.item>
+            @endcan
 
             {{-- <flux:separator vertical variant="subtle" class="my-2"/>
 
@@ -46,7 +48,7 @@
 
         <flux:navbar class="me-4">
             {{-- <flux:navbar.item icon="magnifying-glass" href="#" label="Search" /> --}}
-            <flux:navbar.item class="max-lg:hidden" icon="cog-6-tooth" href="#" label="Settings" />
+            <flux:navbar.item wire:navigate class="max-lg:hidden" icon="cog-6-tooth" href="{{ route('users.show', auth()->user()) }}" label="Settings"/>
             <flux:navbar.item class="max-lg:hidden" icon="information-circle" href="mailto:info@eduid.cz" label="{{ __('Help') }}" />
         </flux:navbar>
 
@@ -94,7 +96,9 @@
             <flux:sidebar.item wire:navigate icon="home" href="{{ route('home') }}">{{ __('Home') }}</flux:sidebar.item>
             <flux:sidebar.item icon="inbox-stack" href="#">{{ __('Federations') }}</flux:sidebar.item>
             <flux:sidebar.item icon="document-text" href="#">{{ __('Entities') }}</flux:sidebar.item>
+            @can('viewAny', \App\Models\User::class)
             <flux:sidebar.item wire:navigate icon="users" href="{{ route('users.index') }}" :current="request()->routeIs('users.*')">{{ __('Users') }}</flux:sidebar.item>
+            @endcan
 
             {{-- <flux:sidebar.group expandable heading="Favorites" class="grid">
                 <flux:sidebar.item href="#">Marketing site</flux:sidebar.item>
@@ -107,7 +111,7 @@
         <flux:sidebar.spacer />
 
         <flux:sidebar.nav>
-            <flux:sidebar.item icon="cog-6-tooth" href="#">Settings</flux:sidebar.item>
+            <flux:sidebar.item wire:navigate icon="cog-6-tooth" href="{{ route('users.show', auth()->user()) }}">Settings</flux:sidebar.item>
             <flux:sidebar.item icon="information-circle" href="mailto:info@eduid.cz">{{ __('Help') }}</flux:sidebar.item>
         </flux:sidebar.nav>
     </flux:sidebar>
@@ -120,6 +124,10 @@
         {{-- <flux:separator variant="subtle" /> --}}
         {{ $slot }}
     </flux:main>
+
+    @persist('toast')
+        <flux:toast/>
+    @endpersist
 
     @stack('scripts')
 

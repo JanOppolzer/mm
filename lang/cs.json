@@ -1,0 +1,12 @@
+{
+    "Account deleted": "Účet smazán",
+    "Your account has been deleted and you can not login anymore.": "Váš účet byl smazán a již se nemůžete přihlásit.",
+    "Account restored": "Účet obnoven",
+    "Your account has been restored and you can login now.": "Váš účet byl obnoven a nyní se můžete přihlásit.",
+    "Login": "Přihlášení",
+    "User deleted": "Uživatel smazán",
+    ":u has been deleted and can not login anymore.": ":u byl smazán a již se nemůže přihlásit.",
+    "User restored": "Uživatel obnoven",
+    ":u has been restored and can login now.": ":u byl obnoven a nyní se může přihlásit.",
+    "Show user": "Zobrazit uživatele"
+}

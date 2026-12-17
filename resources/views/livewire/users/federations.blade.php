@@ -1,3 +1,11 @@
-<div>
-    {{-- The only way to do great work is to love what you do. - Steve Jobs --}}
-</div>
+<x-main>
+
+    <flux:heading size="lg">
+        {{ $user->name }}
+        <x-users.admin :$user/>
+        <x-users.deleted :$user/>
+    </flux:heading>
+
+    <x-users.navbar :$user/>
+
+</x-main>

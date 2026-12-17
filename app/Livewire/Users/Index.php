@@ -36,6 +36,11 @@ class Index extends Component
         $this->resetPage();
     }
 
+    public function mount(): void
+    {
+        $this->authorize('viewAny', User::class);
+    }
+
     public function render(): View
     {
         return view('livewire.users.index');

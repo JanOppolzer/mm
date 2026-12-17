@@ -1,28 +1,58 @@
 <x-main>
 
-    <x-users.navbar :$user/>
-
     <flux:heading size="lg">
         {{ $user->name }}
+        <x-users.admin :$user/>
+        <x-users.deleted :$user/>
     </flux:heading>
 
-    <div>
-        <flux:subheading>{{ __('Email') }}</flux:subheading>
-        <flux:subheading>
-            <flux:link href="mailto:{{ $user->email }}">{{ $user->email }}</flux:link>
-        </flux:subheading>
-    </div>
+    <x-users.navbar :$user/>
 
     <div>
-        <flux:subheading>{{__('Unique ID') }}</flux:subheading>
+        <flux:heading>{{__('Unique ID') }}</flux:heading>
         <flux:subheading class="font-mono text-pink-500">
             {{ $user->uniqueid }}
         </flux:subheading>
     </div>
 
     <div>
-        <flux:subheading>{{ __('Preferred language') }}</flux:subheading>
+        <flux:heading>{{ __('Email') }}</flux:heading>
+        <flux:subheading>
+            <flux:link href="mailto:{{ $user->email }}">{{ $user->email }}</flux:link>
+        </flux:subheading>
+    </div>
+
+    <div>
+        <flux:heading>{{ __('Preferred language') }}</flux:heading>
         <flux:subheading>{{ $user->locale->name }}</flux:subheading>
     </div>
+
+    @can('delete', $this->user)
+    <flux:separator variant="subtle"/>
+
+    <flux:fieldset>
+
+        <flux:legend>{{ __('Account status') }}</flux:legend>
+
+        <flux:field variant="inline">
+            <flux:switch
+                wire:model.live="admin"
+                align="left"
+                label="{{ __('Admin') }}"
+                description="{{ __('An admin can do everything.') }}"
+            />
+        </flux:field>
+
+        <flux:field variant="inline">
+            <flux:switch
+                wire:model.live="deleted"
+                align="left"
+                label="{{ __('Deleted') }}"
+                description="{{ __('A deleted user can not log in.') }}"
+            />
+        </flux:field>
+
+    </flux:fieldset>
+    @endcan
 
 </x-main>

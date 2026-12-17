@@ -2,12 +2,16 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-
 use App\Enums\Locale;
 use App\Models\Builder\UserBuilder;
+use App\Observers\UserObserver;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\HasBuilder;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -28,8 +32,9 @@ use Illuminate\Support\Str;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
+#[ObservedBy(UserObserver::class)]
 #[Fillable(['name', 'uniqueid', 'email', 'emails', 'locale', 'login_at'])]
-class User extends Authenticatable
+class User extends Authenticatable implements HasLocalePreference
 {
     /**
      * @use HasFactory<UserFactory>
@@ -54,7 +59,15 @@ class User extends Authenticatable
     }
 
     /**
-     * Get the user's initials
+     * Get the user's preferred locale.
+     */
+    public function preferredLocale(): string
+    {
+        return $this->locale->value;
+    }
+
+    /**
+     * Get the user's initials.
      */
     public function initials(): string
     {
@@ -63,5 +76,28 @@ class User extends Authenticatable
         return Str::length($initials) > 1
             ? Str::substr($initials, 0, 1).Str::substr($initials, -1)
             : $initials;
+    }
+
+    /**
+     * Get the user's scope.
+     *
+     * @return Attribute<string, never>
+     */
+    protected function scope(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Str::after($this->uniqueid, '@'),
+        );
+    }
+
+    /**
+     * Scope a query to only include admin users.
+     *
+     * @param  Builder<User>  $query
+     */
+    #[Scope]
+    protected function admin(Builder $query): void
+    {
+        $query->where('admin', true);
     }
 }
